@@ -1,0 +1,6 @@
+bin/
+kserve-watcher
+.idea/
+*.exe
+*.test
+*.out

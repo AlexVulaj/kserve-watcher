@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kserve-watcher
+  namespace: kserve-watcher
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kserve-watcher
+  template:
+    metadata:
+      labels:
+        app: kserve-watcher
+    spec:
+      serviceAccountName: kserve-watcher
+      containers:
+        - name: kserve-watcher
+          image: quay.io/avulaj/kserve-watcher:latest
+          args: ["--log-level", "info"]
